@@ -1,0 +1,5 @@
+build/
+.DS_Store
+
+# your own KAIHEN and CHLORINE paths
+local.mk
