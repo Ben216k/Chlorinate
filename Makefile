@@ -60,6 +60,16 @@ $(NSO): build/chlorinate.elf
 	@mkdir -p $(@D)
 	$(DEVKITPRO)/tools/bin/elf2nso $< $@
 
+# build/release has the files for a GitHub release: the plugin, and hpak's package.json with this version. The changelog in
+# hpak.json starts with the version, so an old one stops the release.
+release: $(NSO)
+	@grep -qF '"changelog": "$(VERSION): ' hpak.json || \
+	    { echo "Update the changelog in hpak.json for $(VERSION)"; exit 1; }
+	rm -rf build/release
+	mkdir -p build/release
+	cp $(NSO) build/release/
+	sed 's/@VERSION@/$(VERSION)/' hpak.json > build/release/package.json
+
 clean:
 	rm -rf build
 
@@ -88,5 +98,5 @@ $(TEST)/%.o: source/%.c Makefile
 	@mkdir -p $(@D)
 	cc $(TEST_FLAGS) -MMD -c $< -o $@
 
-.PHONY: all test clean
+.PHONY: all test release clean
 -include $(OBJS:.o=.d) $(TEST_OBJS:.o=.d)
