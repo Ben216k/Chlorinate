@@ -7,10 +7,7 @@ Chlorinate is a kaiHEN plugin that redirects the console Error History on the NA
 - **For redirection:** exFAT firmware (v23.0.1 variant b)
   - Without, redirection is skipped and errors continue going to the console Error History on the NAND.
   - At least 128 MB of free space is also required, this is overkill, erpt should only use <2.0 MB and the plugin will reserve 32 MB in case storage goes low.
-- **For crash reports:** Either
-  - [Chlorine](https://github.com/Ben216k/Chlorine)'s `creport` replacement and a compatible version of kaiHEN with system codefs modding
-  - A version of kaiHEN with creport built in (ouncebrew/kaihen#77)
-- kaiHEN 20261201.1 or newer (newer highly recommended)
+- kaiHEN 1.0.0 or newer
 
 ## How does it work?
 
@@ -32,29 +29,22 @@ Chlorinate also will transfer any `chlorine-creport.txt` or `crash-report.txt` a
 
 ## Installing
 
-Download `chlorinate.nso` from the [latest release](https://github.com/Ben216k/Chlorinate/releases/latest) and place it at either:
+Download `chlorinate.nso` from the [latest release](https://github.com/Ben216k/Chlorinate/releases/latest) and place it at `sdmc:/kaihen/plugins/chlorinate/chlorinate.nso`. Then, reload HEN or use a plugin manager to start Chlorinate.
 
-- kaiHEN builds from December 12th or newer: `sdmc:/kaihen/plugins/chlorinate/chlorinate.nso`
-- kaiHEN 20261201.1: `sdmc:/kaihen/plugins/chlorinate.nso`
+**Chlorinate requires kaiHEN v1.0.0 or later.**
 
-Then, you either need to reload HEN or manually start chlorinate.nso using a plugin manager, if your version of kaiHEN supports it. 
-
-If you're still on kaiHEN 20261201.1, then you will need to reboot and use your entrypoint to load into kaiHEN again. 
-
-Unless you built kaiHEN yourself including ouncebrew/kaihen#77 (or the old ouncebrew/kaihen#66), Chlorine will not function and generate crash reports.
-
-If you want a new build of kaiHEN that supports Chlorinate and Chlorine (with built-in `creport`) and a few PRs I think will get merged (big plugin development changes), you can use my build of kaiHEN [here](https://github.com/Ben216k/kaihen/releases/tag/20261227.chlorine). More details about what that includes are available at that link.
+To uninstall, remove the plugin, then **reboot your console**. Turning off the plugin or reloading HEN without the plugin does not make `erpt` revert to writing to the NAND. `erpt` will continue to write to the SD card until your console reboots. It is only safe to delete `sdmc:/kaihen/erpt` AFTER rebooting your console.
 
 ## Building
 
-You need to have devkitPro with [ounce-devkit](https://github.com/ouncebrew/ounce-devkit), Chlorine's source (1.3.0 or newer) and a kaiHEN source with ouncebrew/kaihen#84:
+You need to have devkitPro with [ounce-devkit](https://github.com/ouncebrew/ounce-devkit), Chlorine's source (1.3.0 or newer) and a copy of kaiHEN's source (tag 1.0.0 or newer):
 
 ```sh
 make KAIHEN=path/to/kaihen CHLORINE=path/to/Chlorine
 make test    # computer simulated tests
 ```
 
-Without the paths, it looks for `kaihen` and `Chlorine` next to this folder. `local.mk` can set them too. My fork of kaiHEN has ouncebrew/kaihen#84 on its [release](https://github.com/Ben216k/kaihen/tree/release) branch.
+Without the paths, it looks for `kaihen` and `Chlorine` next to this folder. `local.mk` can set them too.
 
 ## License
 
